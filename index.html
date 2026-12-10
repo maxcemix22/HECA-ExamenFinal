@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <title>HECA - Tienda</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+  <input id="seleccionarAudifonos" class="control-anadir" type="checkbox">
+  <input id="seleccionarZapatillas" class="control-anadir" type="checkbox">
+  <input id="seleccionarLampara" class="control-anadir" type="checkbox">
+
+  <nav class="barra-navegacion">
+    <div class="contenedor-barra">
+      <a class="nombre-tienda" href="#">Tienda</a>
+      <input class="campo-buscar" type="search" aria-label="Buscar productos" placeholder="Buscar productos...">
+      <button class="boton-claro" type="button" aria-label="Productos en el carrito">
+        🛒 <span id="cantidadCarrito" class="etiqueta-cantidad"></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="contenedor-principal">
+    <aside class="panel-filtros">
+      <details class="filtros-movil">
+        <summary class="boton-filtro">Filtros</summary>
+        <div class="contenido-filtro">
+          <h6>Categoría</h6>
+          <select class="seleccionar">
+            <option>Todas</option>
+            <option>Tecnología</option>
+            <option>Ropa</option>
+            <option>Hogar</option>
+          </select>
+          <h6>Precio máximo</h6>
+          <input type="range" class="deslizador" min="0" max="1000" value="500">
+        </div>
+      </details>
+
+      <div class="filtros-escritorio">
+        <h6>Categoría</h6>
+        <select class="seleccionar">
+          <option>Todas</option>
+          <option>Tecnología</option>
+          <option>Ropa</option>
+          <option>Hogar</option>
+        </select>
+        <h6>Precio máximo</h6>
+        <input type="range" class="deslizador" min="0" max="1000" value="500">
+      </div>
+    </aside>
+
+    <main class="contenido-productos">
+      <div class="rejilla-productos">
+        <article class="producto">
+          <div class="imagen-producto">
+            <img src="imagenes/audifonos.jpg" alt="Audífonos">
+          </div>
+          <div class="detalle-producto">
+            <h5>Audífonos Bluetooth</h5>
+            <p>
+              <del class="precio-anterior">S/ 199</del>
+              <strong class="precio-actual">S/ 149</strong>
+            </p>
+            <span class="etiqueta-disponible">Inventario: 12</span>
+            <div class="barra-progreso">
+              <div class="avance-verde" style="width:80%"></div>
+            </div>
+            <label for="seleccionarAudifonos" class="boton-anadir">Añadir al carrito</label>
+          </div>
+        </article>
+
+        <article class="producto">
+          <div class="imagen-producto">
+            <img src="imagenes/zapatillas.jpg" alt="Zapatillas">
+          </div>
+          <div class="detalle-producto">
+            <h5>Zapatillas Deportivas</h5>
+            <p>
+              <del class="precio-anterior">S/ 320</del>
+              <strong class="precio-actual">S/ 249</strong>
+            </p>
+            <span class="etiqueta-advertencia">Inventario: 4</span>
+            <div class="barra-progreso">
+              <div class="avance-amarillo" style="width:30%"></div>
+            </div>
+            <label for="seleccionarZapatillas" class="boton-anadir">Añadir al carrito</label>
+          </div>
+        </article>
+
+        <article class="producto">
+          <div class="imagen-producto">
+            <img src="imagenes/lampara.jpg" alt="Lámpara">
+          </div>
+          <div class="detalle-producto">
+            <h5>Lámpara de escritorio</h5>
+            <p>
+              <del class="precio-anterior">S/ 80</del>
+              <strong class="precio-actual">S/ 59</strong>
+            </p>
+            <span class="etiqueta-peligro">Inventario: 1</span>
+            <div class="barra-progreso">
+              <div class="avance-rojo" style="width:8%"></div>
+            </div>
+            <label for="seleccionarLampara" class="boton-anadir">Añadir al carrito</label>
+          </div>
+        </article>
+      </div>
+    </main>
+  </div>
+
+  <div id="avisoAudifonos" class="aviso-anadir">
+    Audífonos Bluetooth se agregó al carrito
+    <label for="seleccionarAudifonos" class="cerrar-aviso" aria-label="Cerrar aviso">×</label>
+  </div>
+
+  <div id="avisoZapatillas" class="aviso-anadir">
+    Zapatillas Deportivas se agregó al carrito
+    <label for="seleccionarZapatillas" class="cerrar-aviso" aria-label="Cerrar aviso">×</label>
+  </div>
+
+  <div id="avisoLampara" class="aviso-anadir">
+    Lámpara de escritorio se agregó al carrito
+    <label for="seleccionarLampara" class="cerrar-aviso" aria-label="Cerrar aviso">×</label>
+  </div>
+</body>
+
+</html>

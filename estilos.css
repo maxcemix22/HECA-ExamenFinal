@@ -1,0 +1,276 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding-top: 70px;
+  background: #f7f7f7;
+  font-family: Arial, sans-serif;
+  counter-reset: cantidad;
+}
+
+.barra-navegacion {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1000;
+  padding: 10px 16px;
+  background: #4196e6;
+}
+
+.contenedor-barra,
+.rejilla-productos {
+  display: flex;
+  gap: 24px;
+}
+
+.contenedor-barra {
+  align-items: center;
+}
+
+.nombre-tienda {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.campo-buscar {
+  flex: 1;
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+}
+
+.boton-claro {
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: white;
+  cursor: pointer;
+}
+
+.etiqueta-cantidad {
+  display: inline-block;
+  min-width: 20px;
+  padding: 3px 7px;
+  border-radius: 12px;
+  background: #dc3545;
+  color: white;
+}
+
+.etiqueta-cantidad::before {
+  content: counter(cantidad);
+}
+
+.contenedor-principal {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: 100vh;
+}
+
+.panel-filtros,
+.contenido-productos {
+  padding: 16px;
+}
+
+.seleccionar,
+.deslizador {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.seleccionar {
+  padding: 8px;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+}
+
+.filtros-movil {
+  display: none;
+}
+
+.boton-filtro {
+  display: block;
+  padding: 8px;
+  border: 1px solid #4196e6;
+  border-radius: 6px;
+  color: #4196e6;
+  text-align: center;
+  cursor: pointer;
+}
+
+.rejilla-productos {
+  flex-wrap: wrap;
+}
+
+.producto {
+  flex: 1 1 240px;
+  overflow: hidden;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  background: white;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.producto:hover {
+  transform: scale(1.04);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+.imagen-producto {
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  background: #e9ecef;
+}
+.imagen-producto img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+
+.detalle-producto {
+  padding: 16px;
+}
+.detalle-producto h5 {
+  margin: 0 0 12px;
+}
+
+.precio-anterior {
+  color: #6c757d;
+}
+
+.precio-actual {
+  margin-left: 8px;
+  color: #4196e6;
+  font-size: 1.25rem;
+}
+
+.etiqueta-disponible,
+.etiqueta-advertencia,
+.etiqueta-peligro {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 12px;
+  color: white;
+}
+
+.etiqueta-disponible {
+  background: #198754;
+}
+
+.etiqueta-advertencia {
+  background: #ffc107;
+  color: #212529;
+}
+
+.etiqueta-peligro {
+  background: #dc3545;
+}
+
+.barra-progreso {
+  height: 6px;
+  margin: 8px 0 16px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #e9ecef;
+}
+
+.avance-verde,
+.avance-amarillo,
+.avance-rojo {
+  height: 100%;
+}
+
+.avance-verde {
+  background: #198754;
+}
+
+.avance-amarillo {
+  background: #ffc107;
+}
+
+.avance-rojo {
+  background: #dc3545;
+}
+
+.boton-anadir {
+  display: block;
+  padding: 10px;
+  border-radius: 6px;
+  background: #4196e6;
+  color: white;
+  text-align: center;
+  cursor: pointer;
+}
+.boton-anadir:active {
+  animation: pulso 0.4s ease;
+}
+
+.control-anadir {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.control-anadir:checked {
+  counter-increment: cantidad;
+}
+
+.aviso-anadir {
+  display: none;
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1080;
+  min-width: 250px;
+  padding: 16px;
+  border-radius: 6px;
+  background: #198754;
+  color: white;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.cerrar-aviso {
+  float: right;
+  margin-left: 16px;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+#seleccionarAudifonos:checked ~ #avisoAudifonos,
+#seleccionarZapatillas:checked ~ #avisoZapatillas,
+#seleccionarLampara:checked ~ #avisoLampara {
+  display: block;
+  animation: entrar 0.4s ease;
+}
+
+@keyframes pulso {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.9);
+  }
+}
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@media (max-width: 767px) {
+  .contenedor-principal {
+    grid-template-columns: 1fr;
+  }
+  .filtros-movil {
+    display: block;
+  }
+  .filtros-escritorio {
+    display: none;
+  }
+}/*# sourceMappingURL=estilos.css.map */

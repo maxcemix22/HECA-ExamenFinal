@@ -1,0 +1,17 @@
+{
+  "dependencies": {
+    "sass": "^1.109.0"
+  },
+  "name": "heca---examen-final",
+  "version": "1.0.0",
+  "description": "Página de tienda en HTML y SCSS",
+  "main": "index.html",
+  "devDependencies": {},
+  "scripts": {
+    "estilos": "sass estilos.scss estilos.css"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}
